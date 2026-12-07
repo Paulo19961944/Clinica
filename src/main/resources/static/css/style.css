@@ -1,188 +1,123 @@
-@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
-
-:root{
-    --bg-color: #fff;
-    --primary-color: #02777B;
-    --border-color-header: 2px solid #02777B;
-    --text-white: #fff;
+:root {
+    --teal: #0d9488;
+    --teal-hover: #0f766e;
+    --teal-soft: rgba(13, 148, 136, 0.12);
+    --primary-dark: #0f172a;
+    --primary-soft: rgba(15, 23, 42, 0.07);
+    --bg-surface: #f8fafc;
 }
 
 body {
-    font-family: "Raleway", sans-serif;
-    margin: 0;
-    padding: 0;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-surface);
+    color: #334155;
 }
 
-header{
-    background-color: var(--bg-color);
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    height: 160px;
-    border-bottom: var(--border-color-header);
+/* Utilitários de Cor */
+.text-teal { color: var(--teal) !important; }
+.text-primary-dark { color: var(--primary-dark) !important; }
+.bg-teal-soft { background-color: var(--teal-soft) !important; }
+.bg-primary-soft { background-color: var(--primary-soft) !important; }
+
+/* Botão Principal */
+.btn-teal {
+    background-color: var(--teal);
+    border-color: var(--teal);
+    color: #ffffff;
+    transition: all 0.2s ease;
 }
 
-#logo{
-    border-radius: 999px;
-    width: 160px;
+.btn-teal:hover, .btn-teal:focus {
+    background-color: var(--teal-hover);
+    border-color: var(--teal-hover);
+    color: #ffffff;
+    transform: translateY(-1px);
 }
 
-header, footer {
-    background-color: var(--bg-color);
-    padding: 10px;
-    text-align: center;
+/* Navbar com Glassmorphism */
+.navbar-glass {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
 }
 
-main {
-    padding: 20px;
+.navbar-glass .nav-link {
+    color: #475569;
+    transition: color 0.2s ease;
 }
 
-a {
-    color: var(--primary-color);
-    text-decoration: none;
-    cursor: pointer;
+.navbar-glass .nav-link:hover {
+    color: var(--teal);
 }
 
-a:hover {
-    text-decoration: underline;
+/* Hero & Cards */
+.hero-section {
+    background: radial-gradient(circle at top right, rgba(13, 148, 136, 0.08), transparent 55%),
+                linear-gradient(180deg, #ffffff 0%, var(--bg-surface) 100%);
 }
 
-nav ul {
-    display: flex;
-    gap: 16px;
+.floating-card {
+    position: absolute;
+    bottom: 20px;
+    left: -16px;
+    border: 1px solid rgba(226, 232, 240, 0.9);
 }
 
-nav ul li {
-    list-style-type: none;
+@media (max-width: 768px) {
+    .floating-card {
+        left: 12px;
+        bottom: 12px;
+    }
 }
 
-nav ul li a {
-    font-weight: bold;
-}
-
-form input {
-    width: 300px;
-    padding: 5px;
-}
-
-button {
-    padding: 8px 16px;
-}
-
-section.cards {
-    margin: 48px 0;
-    display: flex;
-    max-width: 1200px;
-    width: 90vw;
-    gap: 20px;
-}
-
-section.card-img{
-    flex: 1;
-}
-
-section.card-img img{
-  width: 100%;
-  border-radius: 16px;
-  animation: neonPulse 3s ease-in-out infinite;
-}
-
-section.card-text{
-    flex: 1;
-}
-
-section.card-text h2{
-    color: var(--primary-color);
-    text-align: center;
-}
-
-a button.call-to-action{
-    background-color: var(--primary-color);
-    color: var(--text-white);
-    font-weight: bold;
-    border: none;
-    border-radius: 999px;
-    display: block;
-    margin: 0 auto;
-    width: 50%;
+.icon-box {
+    width: 48px;
     height: 48px;
-    align-self: center;
-    flex: 1;
-    font-size: 1rem;
-    animation: pulse 1.5s infinite;
-}
-
-a button.call-to-action:hover{
-    cursor: pointer;
-}
-
-a.whatsapp-float{
-    text-decoration: none;
-}
-
-.whatsapp-float{
-    position: fixed;
-    right: 24px;
-    bottom: 24px;
-    width: 64px;
-    height: 64px;
-    background: #25D366;
-    border-radius: 50%;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    z-index: 999;
-    animation: whatsappPulseNeon 2s ease-in-out infinite;
 }
 
-.whatsapp-float i{
-    color: white;
-    font-size: 36px;
+.avatar-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    flex-shrink: 0;
 }
 
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(0, 150, 255, 0.7);
-  }
-  50% {
-    transform: scale(1.05);
-    box-shadow: 0 0 20px 10px rgba(0, 150, 255, 0);
-  }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(0, 150, 255, 0);
-  }
+.card-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-@keyframes neonPulse {
-  0%, 100% {
-    box-shadow:
-      0 0 8px rgba(2, 119, 123, 0.4),
-      0 0 18px rgba(2, 119, 123, 0.25),
-      0 0 30px rgba(2, 119, 123, 0.15);
-  }
-  50% {
-    box-shadow:
-      0 0 12px rgba(2, 119, 123, 0.6),
-      0 0 24px rgba(2, 119, 123, 0.4),
-      0 0 40px rgba(2, 119, 123, 0.25);
-  }
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.1) !important;
 }
 
-@keyframes whatsappPulseNeon {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow:
-      0 0 6px rgba(2,119,123,0.4),
-      0 0 14px rgba(2,119,123,0.25),
-      0 0 22px rgba(2,119,123,0.15);
-  }
-  50% {
-    transform: scale(1.1);
-    box-shadow:
-      0 0 12px rgba(2,119,123,0.6),
-      0 0 24px rgba(2,119,123,0.4),
-      0 0 40px rgba(2,119,123,0.25);
-  }
+/* Inputs e Formulários */
+.form-control, .form-select {
+    border-color: #cbd5e1;
+    padding: 0.65rem 0.9rem;
+    border-radius: 0.6rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 0.2rem rgba(13, 148, 136, 0.18);
+}
+
+.input-group-text {
+    border-color: #cbd5e1;
+    border-radius: 0.6rem;
+}
+
+/* Footer */
+.footer-modern {
+    background-color: #ffffff;
+    border-top: 1px solid #e2e8f0;
 }
